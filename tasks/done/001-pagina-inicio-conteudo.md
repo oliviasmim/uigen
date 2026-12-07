@@ -255,3 +255,13 @@ $ curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/inicio -> 200
 - (Note, non-blocking) Tests are fully jsdom/structural; responsive classes (`md:grid-cols-3`) are not asserted, which is acceptable since that criterion is [HUMAN].
 
 **VERDICT: PASS**
+
+### [PR Reviewer] 2026-12-07 20:49 — Review
+
+**VERDICT: NO BLOCKERS**
+
+PR #13 (`feat/pagina-inicio`). Revisados 6 arquivos, 891 linhas (430 de código/testes + 461 de specs de tarefa). Blockers: 0; Nits: 2. Dimensões A–D e F percorridas; E pulada (projeto sem `docs/adr/` nem `docs/glossary.md`). `eslint` limpo e 17/17 testes passando nos caminhos alterados.
+
+- NO BLOCKERS — **Nits** (também anexados à descrição do PR #13):
+  1. [Clean code / duplicação] — `src/components/landing/InicioAuthButtons.tsx:10-33` vs `src/components/HeaderActions.tsx:43,72-80,96-112` — o mesmo bloco de botões Entrar/Cadastro + `AuthDialog` existe agora em 2 lugares, e só a cópia nova tem a correção de modo obsoleto via `key={openCount}`. Follow-up: extrair um `AuthButtons` compartilhado (labels/classes via props) e usá-lo no `HeaderActions`, o que corrige o bug latente lá também. A spec 002 deixou isso explicitamente fora de escopo ("don't refactor HeaderActions"), por isso não bloqueia.
+  2. [Standards / copy] — `src/components/landing/InicioAuthButtons.tsx:24-27` + `src/components/auth/AuthDialog.tsx:41-47,63-79` — os botões pt-BR ("Entrar", "Criar conta") abrem um dialog em inglês ("Welcome back", "Sign up"), então a página fica com dois idiomas. A tradução está fora de escopo pela spec 002; sugerir uma tarefa de i18n do `AuthDialog`/`SignInForm`/`SignUpForm`.
