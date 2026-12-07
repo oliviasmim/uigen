@@ -1,6 +1,11 @@
-import { test, expect, afterEach } from "vitest";
+import { test, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import InicioPage, { metadata } from "../page";
+
+vi.mock("@/actions", () => ({ signIn: vi.fn(), signUp: vi.fn() }));
+vi.mock("@/actions/get-projects", () => ({ getProjects: vi.fn() }));
+vi.mock("@/actions/create-project", () => ({ createProject: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 afterEach(() => {
   cleanup();
@@ -154,4 +159,16 @@ test("heading hierarchy: one h1, two h2, six h3", () => {
     screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)
   ).toEqual(["Recursos", "Como funciona"]);
   expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(6);
+});
+
+test("header renders Entrar and Criar conta buttons and no dialog", () => {
+  render(<InicioPage />);
+
+  const header = screen.getByRole("banner");
+  expect(within(header).getByText("Vitrine")).toBeDefined();
+  expect(within(header).getByRole("button", { name: "Entrar" })).toBeDefined();
+  expect(
+    within(header).getByRole("button", { name: "Criar conta" })
+  ).toBeDefined();
+  expect(screen.queryByRole("dialog")).toBeNull();
 });

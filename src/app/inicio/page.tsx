@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Code, Eye, MessageSquare, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { InicioAuthButtons } from "@/components/landing/InicioAuthButtons";
 
 export const metadata: Metadata = {
   title: "Início · Vitrine",
@@ -51,6 +52,7 @@ export default function InicioPage() {
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-6 py-4">
           <Sparkles className="size-5 text-primary" aria-hidden="true" />
           <span className="text-lg font-semibold tracking-tight">Vitrine</span>
+          <InicioAuthButtons />
         </div>
       </header>
 
